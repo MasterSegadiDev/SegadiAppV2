@@ -11,8 +11,11 @@ enum TramoStatus {
   const TramoStatus(this.apiValue);
 
   static TramoStatus fromApi(String value) {
+    final normalizedValue =
+        value.trim().toUpperCase().replaceAll(RegExp(r'\s+'), '_');
+
     return TramoStatus.values.firstWhere(
-      (status) => status.apiValue == value,
+      (status) => status.apiValue == normalizedValue,
       orElse: () => throw ArgumentError(
         'Estado de tramo desconocido: $value',
       ),

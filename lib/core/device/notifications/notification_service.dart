@@ -8,4 +8,6 @@ abstract class NotificationService {
     required String body,
     String? payload,
   });
+
+  Future<String?> getLaunchPayload();
 }

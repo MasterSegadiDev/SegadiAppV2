@@ -60,12 +60,25 @@ class NotificationCoordinator {
   }
 
   Future<void> handleInitialMessage() async {
-    // 5. El usuario inicia la app tocando
-    // una notificación FCM.
+    // Primero revisamos si la app fue abierta desde una notificación FCM.
     final initialMessage = await FirebaseMessaging.instance.getInitialMessage();
 
     if (initialMessage != null) {
       _handleNotificationOpened(initialMessage);
+      return;
+    }
+
+    // Después revisamos si fue abierta desde una notificación local.
+    final payload = await notificationService.getLaunchPayload();
+
+    if (payload != null && payload.isNotEmpty) {
+      debugPrint('NOTIFICACIÓN LOCAL INICIAL: $payload');
+
+      final event = PushNotificationEvent.fromPayload(payload);
+
+      if (event != null) {
+        onNotificationTap(event);
+      }
     }
   }
 

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:segadi/features/local_service/presentation/providers/provider.dart';
 import 'package:segadi/features/local_service/presentation/states/stretch_state.dart';
+import 'package:segadi/features/services/presentation/list/providers/services_provider.dart';
 
 import '../../../../core/security/permission_codes.dart';
 import '../../../../core/security/providers/permission_service_provider.dart';
@@ -20,12 +21,26 @@ class DashboardScreen extends ConsumerStatefulWidget {
 
 class DashboardScreenState extends ConsumerState<DashboardScreen> {
   @override
+  void initState() {
+    super.initState();
+
+    Future.microtask(() {
+      ref.read(servicesProvider.notifier).loadServices();
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
     final user = ref.watch(currentUserProvider);
-
     final permissionService = ref.watch(permissionServiceProvider);
-
     final tramoState = ref.watch(tramoProvider);
+    final servicesState = ref.watch(servicesProvider);
+
+    final assignedServicesCount = servicesState.services
+        .where(
+          (service) => !service.isFinished,
+        )
+        .length;
 
     if (user == null) {
       return const Center(
@@ -38,6 +53,7 @@ class DashboardScreenState extends ConsumerState<DashboardScreen> {
     final items = _buildDashboardItems(
       permissionService,
       tramoState: tramoState,
+      assignedServicesCount: assignedServicesCount,
     );
 
     return Container(
@@ -139,6 +155,7 @@ class DashboardScreenState extends ConsumerState<DashboardScreen> {
   List<_DashboardItem> _buildDashboardItems(
     dynamic permissionService, {
     required TramoState tramoState,
+    required int assignedServicesCount,
   }) {
     final items = <_DashboardItem>[];
 
@@ -150,30 +167,15 @@ class DashboardScreenState extends ConsumerState<DashboardScreen> {
       PermissionCodes.viewServices,
     )) {
       items.add(
-        const _DashboardItem(
+        _DashboardItem(
           title: 'Servicio',
           subtitle: 'Asignados',
           icon: Icons.local_shipping_outlined,
           route: '/services',
+          badgeCount: assignedServicesCount,
         ),
       );
     }
-
-    // =================================================
-    // SERVICIOS LOCALES POR TRAMO
-    // =================================================
-    //
-    // Solo aparece cuando:
-    //
-    // 1. Tiene permiso viewServices.
-    // 2. El GET del tramo encontró un tramo activo.
-    //
-    // TramoEmpty:
-    // no se muestra.
-    //
-    // TramoLoaded:
-    // sí se muestra.
-    // =================================================
 
     if (permissionService.hasPermission(
           PermissionCodes.viewServices,
@@ -185,12 +187,6 @@ class DashboardScreenState extends ConsumerState<DashboardScreen> {
           subtitle: 'Tramo activo',
           icon: Icons.route_outlined,
           route: '/local-service',
-
-          /// Por ahora 1 significa:
-          /// existe un tramo activo.
-          ///
-          /// No representa todavía un contador
-          /// real de múltiples servicios.
           badgeCount: 1,
         ),
       );

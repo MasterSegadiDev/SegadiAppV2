@@ -38,6 +38,17 @@ class NotificationServiceImpl implements NotificationService {
   }
 
   @override
+  Future<String?> getLaunchPayload() async {
+    final details = await _plugin.getNotificationAppLaunchDetails();
+
+    if (details?.didNotificationLaunchApp ?? false) {
+      return details?.notificationResponse?.payload;
+    }
+
+    return null;
+  }
+
+  @override
   Future<void> show({
     required String title,
     required String body,

@@ -6,14 +6,14 @@ import 'package:segadi/features/local_service/presentation/viewmodels/stretch_vi
 
 import '../../domain/enums/tramo_status.dart';
 
+import 'package:flutter/foundation.dart';
+
 final tramoProvider = NotifierProvider<TramoNotifier, TramoState>(
   TramoNotifier.new,
 );
 
 class TramoNotifier extends Notifier<TramoState> {
   TramoViewModel get _viewModel => getIt<TramoViewModel>();
-
-  //String? _operadorId;
 
   @override
   TramoState build() => const TramoInitial();
@@ -24,7 +24,24 @@ class TramoNotifier extends Notifier<TramoState> {
   }
 
   Future<void> refresh() async {
-    state = await _viewModel.getActiveTramo();
+    debugPrint('TRAMO: iniciando refresh');
+
+    final newState = await _viewModel.getActiveTramo();
+
+    debugPrint('TRAMO: estado recibido: ${newState.runtimeType}');
+
+    if (newState is TramoLoaded) {
+      debugPrint(
+        'TRAMO: cargado correctamente: '
+        '${newState.tramo.referralId}',
+      );
+    }
+
+    if (newState is TramoError) {
+      debugPrint('TRAMO ERROR: ${newState.message}');
+    }
+
+    state = newState;
   }
 
   Future<bool> changeStatus(TramoStatus newStatus) async {

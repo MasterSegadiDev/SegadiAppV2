@@ -34,6 +34,10 @@ class AppDrawer extends ConsumerWidget {
 
     final hasLocalServices = tramoState is TramoLoaded;
 
+    debugPrint('DRAWER: estado = ${tramoState.runtimeType}');
+    debugPrint('DRAWER: hasLocalServices = $hasLocalServices');
+    debugPrint('DRAWER: canViewServices = $canViewServices');
+
     return Drawer(
       backgroundColor: Colors.white,
       elevation: 0,

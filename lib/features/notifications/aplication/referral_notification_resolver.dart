@@ -1,45 +1,40 @@
 import 'package:flutter/foundation.dart';
-
 import 'package:segadi/features/services/domain/usecases/get_assigned_services_usecase.dart';
 import 'package:segadi/features/services/presentation/detail/arguments/service_detail_arguments.dart';
 
 class ReferralNotificationResolver {
   final GetAssignedServicesUseCase _getAssignedServicesUseCase;
 
-  ReferralNotificationResolver(
-    this._getAssignedServicesUseCase,
-  );
+  ReferralNotificationResolver(this._getAssignedServicesUseCase);
 
-  Future<ServiceDetailArguments?> resolve(
-    String serviceNumber,
-  ) async {
+  Future<ServiceDetailArguments?> resolve({
+    required String referralId,
+    required String serviceRequestId,
+  }) async {
     debugPrint(
-      'FCM: buscando remisión por serviceNumber=$serviceNumber',
+      'FCM: resolviendo service_request_id=$serviceRequestId '
+      'y referral_id=$referralId',
     );
 
     final result = await _getAssignedServicesUseCase();
-
     if (!result.isSuccess) {
       throw Exception(
-        result.failure?.message ?? 'No se pudieron consultar las remisiones.',
+        result.failure?.message ??
+            'No se pudieron consultar los servicios asignados.',
       );
     }
 
     final services = result.data;
-
-    if (services == null) {
-      return null;
-    }
+    if (services == null) return null;
 
     for (final service in services) {
-      // El backend envía el número de remisión,
-      // no el identificador interno.
-      if (service.serviceNumber.trim().toUpperCase() ==
-          serviceNumber.trim().toUpperCase()) {
-        debugPrint(
-          'FCM: remisión encontrada: ${service.serviceNumber}',
-        );
+      final matchesService = service.serviceId.trim() == serviceRequestId;
+      final matchesReferral = service.referralId.trim() == referralId;
 
+      debugPrint('FCM: idSolicitud $matchesService');
+      debugPrint('FCM: idRemision $matchesReferral');
+
+      if (matchesService && matchesReferral) {
         return ServiceDetailArguments(
           idSolicitud: service.serviceId,
           idRemision: service.referralId,
@@ -49,9 +44,9 @@ class ReferralNotificationResolver {
     }
 
     debugPrint(
-      'FCM: no se encontró serviceNumber=$serviceNumber',
+      'FCM: no existe la combinación referral_id=$referralId '
+      'service_request_id=$serviceRequestId en servicios asignados.',
     );
-
     return null;
   }
 }

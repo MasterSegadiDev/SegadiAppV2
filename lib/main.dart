@@ -8,10 +8,12 @@ import 'package:segadi/app/router/app_router.dart';
 
 import 'package:segadi/core/constants/app_enviroment.dart';
 import 'package:segadi/core/theme/app_theme.dart';
+import 'package:segadi/features/local_service/presentation/providers/provider.dart';
 import 'package:segadi/features/notifications/aplication/fcm_token_sync_service.dart';
 import 'package:segadi/features/notifications/aplication/notification_coordinator.dart';
 import 'package:segadi/features/notifications/aplication/notification_navigation_handler.dart';
 import 'package:segadi/features/notifications/aplication/referral_notification_resolver.dart';
+import 'package:segadi/features/local_service/presentation/states/stretch_state.dart';
 
 import 'package:segadi/firebase_options.dart';
 
@@ -53,6 +55,15 @@ Future<void> main() async {
   final navigationHandler = NotificationNavigationHandler(
     router: router,
     resolver: resolver,
+    loadActiveTramo: ({
+      required referralId,
+    }) async {
+      await container.read(tramoProvider.notifier).load();
+
+      final state = container.read(tramoProvider);
+
+      return state is TramoLoaded && state.tramo.referralId == referralId;
+    },
   );
 
   // 8. Registrar el coordinador de notificaciones.

@@ -14,7 +14,7 @@ class TravelExpensesPage extends ConsumerWidget {
   });
 
   // =========================
-  // COLORES
+  // COLORES (mismos del detalle del servicio)
   // =========================
 
   static const Color green = Color(0xFF1E7A3C);
@@ -121,6 +121,110 @@ class TravelExpensesPage extends ConsumerWidget {
   }
 
   // =========================
+  // DECORACIÓN DE TARJETA (igual que el detalle)
+  // =========================
+
+  BoxDecoration _cardDecoration() {
+    return BoxDecoration(
+      color: Colors.white,
+      borderRadius: BorderRadius.circular(16),
+      boxShadow: [
+        BoxShadow(
+          color: dark.withValues(alpha: 0.05),
+          blurRadius: 10,
+          offset: const Offset(0, 4),
+        ),
+      ],
+    );
+  }
+
+  // Encabezado visual alineado con la pantalla de confirmación.
+  Widget _buildHeader() {
+    return Container(
+      decoration: _cardDecoration(),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(16),
+        child: Column(
+          children: [
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.symmetric(
+                horizontal: 16,
+                vertical: 12,
+              ),
+              color: softGreen,
+              child: const Row(
+                children: [
+                  Icon(
+                    Icons.account_balance_wallet_outlined,
+                    color: green,
+                    size: 18,
+                  ),
+                  SizedBox(width: 10),
+                  Text(
+                    'CONTROL DE VIÁTICOS',
+                    style: TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.bold,
+                      letterSpacing: .5,
+                      color: dark,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.all(16),
+              child: Row(
+                children: [
+                  Container(
+                    width: 44,
+                    height: 44,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      color: softGreen,
+                      borderRadius: BorderRadius.circular(11),
+                    ),
+                    child: const Icon(
+                      Icons.receipt_long_outlined,
+                      color: green,
+                      size: 21,
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Text(
+                          'Remisión',
+                          style: TextStyle(
+                            fontSize: 11,
+                            color: secondaryText,
+                          ),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          arguments.serviceNumber,
+                          style: const TextStyle(
+                            fontSize: 17,
+                            fontWeight: FontWeight.w700,
+                            color: dark,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  // =========================
   // VER EVIDENCIA
   // =========================
 
@@ -141,7 +245,7 @@ class TravelExpensesPage extends ConsumerWidget {
           backgroundColor: Colors.white,
           insetPadding: const EdgeInsets.all(20),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: BorderRadius.circular(16),
           ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -149,9 +253,9 @@ class TravelExpensesPage extends ConsumerWidget {
               Padding(
                 padding: const EdgeInsets.fromLTRB(
                   18,
-                  18,
-                  12,
-                  12,
+                  14,
+                  8,
+                  10,
                 ),
                 child: Row(
                   children: [
@@ -164,8 +268,8 @@ class TravelExpensesPage extends ConsumerWidget {
                       child: Text(
                         item.concept,
                         style: const TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w700,
+                          fontSize: 15,
+                          fontWeight: FontWeight.w600,
                           color: dark,
                         ),
                       ),
@@ -273,48 +377,17 @@ class TravelExpensesPage extends ConsumerWidget {
         : 0.0;
 
     return Container(
-      padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(
-          color: borderColor.withValues(alpha: 0.7),
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.025),
-            blurRadius: 14,
-            offset: const Offset(0, 4),
-          ),
-        ],
-      ),
+      padding: const EdgeInsets.all(16),
+      decoration: _cardDecoration(),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Row(
-            children: [
-              Icon(
-                Icons.account_balance_wallet_outlined,
-                size: 19,
-                color: green,
-              ),
-              SizedBox(width: 8),
-              Text(
-                'RESUMEN DE VIÁTICOS',
-                style: TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: 0.7,
-                  color: secondaryText,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 18),
           const Text(
-            'Total autorizado',
+            'TOTAL AUTORIZADO',
             style: TextStyle(
-              fontSize: 13,
+              fontSize: 11,
+              fontWeight: FontWeight.w600,
+              letterSpacing: .4,
               color: secondaryText,
             ),
           ),
@@ -322,13 +395,13 @@ class TravelExpensesPage extends ConsumerWidget {
           Text(
             _money(totalAuthorized),
             style: const TextStyle(
-              fontSize: 30,
-              fontWeight: FontWeight.w800,
+              fontSize: 26,
+              fontWeight: FontWeight.w700,
               color: dark,
-              letterSpacing: -0.7,
+              letterSpacing: -0.5,
             ),
           ),
-          const SizedBox(height: 20),
+          const SizedBox(height: 16),
           Row(
             children: [
               Expanded(
@@ -339,7 +412,7 @@ class TravelExpensesPage extends ConsumerWidget {
                 ),
               ),
               Container(
-                height: 40,
+                height: 36,
                 width: 1,
                 color: borderColor,
                 margin: const EdgeInsets.symmetric(
@@ -357,19 +430,19 @@ class TravelExpensesPage extends ConsumerWidget {
               ),
             ],
           ),
-          const SizedBox(height: 20),
+          const SizedBox(height: 16),
           ClipRRect(
             borderRadius: BorderRadius.circular(10),
             child: LinearProgressIndicator(
               value: progress,
-              minHeight: 7,
+              minHeight: 6,
               backgroundColor: softGreen,
               valueColor: const AlwaysStoppedAnimation<Color>(
                 green,
               ),
             ),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 10),
           Row(
             children: [
               const Icon(
@@ -393,7 +466,7 @@ class TravelExpensesPage extends ConsumerWidget {
                 '${(progress * 100).toStringAsFixed(0)}%',
                 style: const TextStyle(
                   fontSize: 12,
-                  fontWeight: FontWeight.w700,
+                  fontWeight: FontWeight.w600,
                   color: green,
                 ),
               ),
@@ -419,12 +492,12 @@ class TravelExpensesPage extends ConsumerWidget {
             color: secondaryText,
           ),
         ),
-        const SizedBox(height: 5),
+        const SizedBox(height: 4),
         Text(
           value,
           style: TextStyle(
-            fontSize: 18,
-            fontWeight: FontWeight.w800,
+            fontSize: 16,
+            fontWeight: FontWeight.w600,
             color: valueColor,
           ),
         ),
@@ -445,22 +518,9 @@ class TravelExpensesPage extends ConsumerWidget {
     final hasEvidence = item.fileUrl != null && item.fileUrl!.isNotEmpty;
 
     return Container(
-      margin: const EdgeInsets.only(bottom: 14),
+      margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(
-          color: borderColor.withValues(alpha: 0.8),
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.02),
-            blurRadius: 10,
-            offset: const Offset(0, 3),
-          ),
-        ],
-      ),
+      decoration: _cardDecoration(),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -469,16 +529,16 @@ class TravelExpensesPage extends ConsumerWidget {
           Row(
             children: [
               Container(
-                width: 48,
-                height: 48,
+                width: 40,
+                height: 40,
                 decoration: BoxDecoration(
                   color: softGreen,
-                  borderRadius: BorderRadius.circular(13),
+                  borderRadius: BorderRadius.circular(10),
                 ),
                 child: Icon(
                   _conceptIcon(item.concept),
                   color: green,
-                  size: 24,
+                  size: 22,
                 ),
               ),
               const SizedBox(width: 12),
@@ -489,12 +549,12 @@ class TravelExpensesPage extends ConsumerWidget {
                     Text(
                       item.concept,
                       style: const TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w700,
+                        fontSize: 15,
+                        fontWeight: FontWeight.w600,
                         color: dark,
                       ),
                     ),
-                    const SizedBox(height: 5),
+                    const SizedBox(height: 4),
                     Row(
                       children: [
                         Icon(
@@ -530,14 +590,14 @@ class TravelExpensesPage extends ConsumerWidget {
             ],
           ),
 
-          const SizedBox(height: 16),
+          const SizedBox(height: 14),
 
           const Divider(
             height: 1,
             color: borderColor,
           ),
 
-          const SizedBox(height: 16),
+          const SizedBox(height: 14),
 
           // IMPORTES
 
@@ -566,7 +626,7 @@ class TravelExpensesPage extends ConsumerWidget {
           // FECHA
 
           if (item.evidenceDateTime != null) ...[
-            const SizedBox(height: 16),
+            const SizedBox(height: 14),
             Container(
               padding: const EdgeInsets.symmetric(
                 horizontal: 12,
@@ -601,7 +661,7 @@ class TravelExpensesPage extends ConsumerWidget {
 
           // EVIDENCIA
 
-          const SizedBox(height: 16),
+          const SizedBox(height: 14),
 
           if (hasEvidence)
             InkWell(
@@ -609,25 +669,25 @@ class TravelExpensesPage extends ConsumerWidget {
                 context,
                 item,
               ),
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(10),
               child: Container(
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
                   color: softGreen.withValues(alpha: 0.55),
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(10),
                   border: Border.all(
                     color: softGreen,
                   ),
                 ),
-                child: Row(
+                child: const Row(
                   children: [
-                    const Icon(
+                    Icon(
                       Icons.image_outlined,
                       color: green,
                       size: 22,
                     ),
-                    const SizedBox(width: 10),
-                    const Expanded(
+                    SizedBox(width: 10),
+                    Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -635,7 +695,7 @@ class TravelExpensesPage extends ConsumerWidget {
                             'Evidencia adjunta',
                             style: TextStyle(
                               fontSize: 13,
-                              fontWeight: FontWeight.w700,
+                              fontWeight: FontWeight.w600,
                               color: dark,
                             ),
                           ),
@@ -650,7 +710,7 @@ class TravelExpensesPage extends ConsumerWidget {
                         ],
                       ),
                     ),
-                    const Icon(
+                    Icon(
                       Icons.open_in_new,
                       size: 18,
                       color: green,
@@ -682,13 +742,13 @@ class TravelExpensesPage extends ConsumerWidget {
               ],
             ),
 
-          const SizedBox(height: 16),
+          const SizedBox(height: 14),
 
           // BOTÓN
 
           SizedBox(
             width: double.infinity,
-            height: 46,
+            height: 52,
             child: ElevatedButton.icon(
               onPressed: isRegistered
                   ? null
@@ -707,7 +767,7 @@ class TravelExpensesPage extends ConsumerWidget {
                 isRegistered ? 'Viático registrado' : 'Registrar viático',
                 style: const TextStyle(
                   fontSize: 14,
-                  fontWeight: FontWeight.w700,
+                  fontWeight: FontWeight.w600,
                 ),
               ),
               style: ElevatedButton.styleFrom(
@@ -742,12 +802,12 @@ class TravelExpensesPage extends ConsumerWidget {
             color: secondaryText,
           ),
         ),
-        const SizedBox(height: 7),
+        const SizedBox(height: 5),
         Text(
           amount,
           style: TextStyle(
-            fontSize: 18,
-            fontWeight: FontWeight.w800,
+            fontSize: 16,
+            fontWeight: FontWeight.w600,
             color: color,
           ),
         ),
@@ -761,27 +821,25 @@ class TravelExpensesPage extends ConsumerWidget {
 
   Widget _buildEmptyState() {
     return Container(
+      width: double.infinity,
       padding: const EdgeInsets.symmetric(
         horizontal: 24,
-        vertical: 48,
+        vertical: 40,
       ),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(18),
-      ),
+      decoration: _cardDecoration(),
       child: const Column(
         children: [
           Icon(
             Icons.receipt_long_outlined,
-            size: 48,
+            size: 44,
             color: mutedText,
           ),
-          SizedBox(height: 16),
+          SizedBox(height: 14),
           Text(
             'Sin viáticos asignados',
             style: TextStyle(
-              fontSize: 16,
-              fontWeight: FontWeight.w700,
+              fontSize: 15,
+              fontWeight: FontWeight.w600,
               color: dark,
             ),
           ),
@@ -819,12 +877,13 @@ class TravelExpensesPage extends ConsumerWidget {
         backgroundColor: dark,
         foregroundColor: Colors.white,
         elevation: 0,
-        centerTitle: false,
+        scrolledUnderElevation: 0,
         title: const Text(
           'Viáticos',
           style: TextStyle(
-            fontSize: 19,
-            fontWeight: FontWeight.w700,
+            fontSize: 16,
+            fontWeight: FontWeight.w600,
+            color: Colors.white,
           ),
         ),
         actions: [
@@ -841,111 +900,108 @@ class TravelExpensesPage extends ConsumerWidget {
           ),
         ],
       ),
-      body: state.when(
-        loading: () {
-          return const Center(
-            child: CircularProgressIndicator(
-              color: green,
-            ),
-          );
-        },
-        error: (error, stackTrace) {
-          return Center(
-            child: Padding(
-              padding: const EdgeInsets.all(24),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  const Icon(
-                    Icons.wifi_off_rounded,
-                    size: 52,
-                    color: secondaryText,
-                  ),
-                  const SizedBox(height: 16),
-                  const Text(
-                    'No se pudieron cargar los viáticos',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontSize: 17,
-                      fontWeight: FontWeight.w700,
-                      color: dark,
-                    ),
-                  ),
-                  const SizedBox(height: 10),
-                  Text(
-                    error.toString(),
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(
-                      fontSize: 12,
+      body: SafeArea(
+        child: state.when(
+          loading: () {
+            return const Center(
+              child: CircularProgressIndicator(
+                color: green,
+              ),
+            );
+          },
+          error: (error, stackTrace) {
+            return Center(
+              child: Padding(
+                padding: const EdgeInsets.all(24),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    const Icon(
+                      Icons.wifi_off_rounded,
+                      size: 52,
                       color: secondaryText,
                     ),
-                  ),
-                  const SizedBox(height: 20),
-                  ElevatedButton.icon(
-                    onPressed: () {
-                      ref.invalidate(
-                        travelExpenseConceptsProvider(arguments.idSolicitud),
-                      );
-                    },
-                    icon: const Icon(
-                      Icons.refresh,
-                    ),
-                    label: const Text('Reintentar'),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: green,
-                      foregroundColor: Colors.white,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          );
-        },
-        data: (items) {
-          return RefreshIndicator(
-            color: green,
-            onRefresh: () async {
-              ref.invalidate(
-                travelExpenseConceptsProvider(arguments.idSolicitud),
-              );
-
-              await ref.read(
-                travelExpenseConceptsProvider(arguments.idSolicitud).future,
-              );
-            },
-            child: ListView(
-              physics: const AlwaysScrollableScrollPhysics(),
-              padding: const EdgeInsets.fromLTRB(
-                16,
-                18,
-                16,
-                28,
-              ),
-              children: [
-                // RESUMEN
-
-                _buildSummary(items),
-
-                const SizedBox(height: 24),
-
-                // ENCABEZADO DE LISTADO
-
-                Row(
-                  children: [
-                    const Expanded(
-                      child: Text(
-                        'Conceptos asignados',
-                        style: TextStyle(
-                          fontSize: 17,
-                          fontWeight: FontWeight.w800,
-                          color: dark,
-                        ),
+                    const SizedBox(height: 16),
+                    const Text(
+                      'No se pudieron cargar los viáticos',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w600,
+                        color: dark,
                       ),
                     ),
-                    Container(
+                    const SizedBox(height: 10),
+                    Text(
+                      error.toString(),
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        fontSize: 12,
+                        color: secondaryText,
+                      ),
+                    ),
+                    const SizedBox(height: 20),
+                    ElevatedButton.icon(
+                      onPressed: () {
+                        ref.invalidate(
+                          travelExpenseConceptsProvider(
+                            arguments.idSolicitud,
+                          ),
+                        );
+                      },
+                      icon: const Icon(
+                        Icons.refresh,
+                      ),
+                      label: const Text('Reintentar'),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: green,
+                        foregroundColor: Colors.white,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            );
+          },
+          data: (items) {
+            return RefreshIndicator(
+              color: green,
+              onRefresh: () async {
+                ref.invalidate(
+                  travelExpenseConceptsProvider(arguments.idSolicitud),
+                );
+
+                await ref.read(
+                  travelExpenseConceptsProvider(arguments.idSolicitud).future,
+                );
+              },
+              child: ListView(
+                physics: const AlwaysScrollableScrollPhysics(),
+                padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
+                children: [
+                  _buildHeader(),
+                  const SizedBox(height: 26),
+
+                  // RESUMEN
+
+                  const _SectionTitle(
+                    icon: Icons.account_balance_wallet_outlined,
+                    title: 'Resumen de viáticos',
+                  ),
+                  const SizedBox(height: 10),
+                  _buildSummary(items),
+
+                  const SizedBox(height: 26),
+
+                  // LISTADO
+
+                  _SectionTitle(
+                    icon: Icons.receipt_long_outlined,
+                    title: 'Conceptos asignados',
+                    trailing: Container(
                       padding: const EdgeInsets.symmetric(
-                        horizontal: 11,
-                        vertical: 6,
+                        horizontal: 10,
+                        vertical: 4,
                       ),
                       decoration: BoxDecoration(
                         color: softGreen,
@@ -955,43 +1011,91 @@ class TravelExpensesPage extends ConsumerWidget {
                         '${items.length}',
                         style: const TextStyle(
                           fontSize: 12,
-                          fontWeight: FontWeight.w800,
+                          fontWeight: FontWeight.w600,
                           color: green,
                         ),
                       ),
                     ),
-                  ],
-                ),
-
-                const SizedBox(height: 6),
-
-                const Text(
-                  'Registra los importes utilizados '
-                  'y adjunta sus comprobantes.',
-                  style: TextStyle(
-                    fontSize: 12,
-                    color: secondaryText,
                   ),
-                ),
 
-                const SizedBox(height: 18),
+                  const SizedBox(height: 6),
 
-                // LISTADO
-
-                if (items.isEmpty)
-                  _buildEmptyState()
-                else
-                  for (final item in items)
-                    _buildExpenseCard(
-                      context,
-                      ref,
-                      item,
+                  const Text(
+                    'Registra los importes utilizados '
+                    'y adjunta sus comprobantes.',
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: secondaryText,
                     ),
-              ],
-            ),
-          );
-        },
+                  ),
+
+                  const SizedBox(height: 10),
+
+                  if (items.isEmpty)
+                    _buildEmptyState()
+                  else
+                    for (final item in items)
+                      _buildExpenseCard(
+                        context,
+                        ref,
+                        item,
+                      ),
+                ],
+              ),
+            );
+          },
+        ),
       ),
+    );
+  }
+}
+
+// =========================
+// TÍTULO DE SECCIÓN (mismo estilo que el detalle del servicio)
+// =========================
+
+class _SectionTitle extends StatelessWidget {
+  final IconData icon;
+  final String title;
+  final Widget? trailing;
+
+  const _SectionTitle({
+    required this.icon,
+    required this.title,
+    this.trailing,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        Container(
+          width: 30,
+          height: 30,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            color: TravelExpensesPage.softGreen,
+            borderRadius: BorderRadius.circular(8),
+          ),
+          child: Icon(
+            icon,
+            size: 16,
+            color: TravelExpensesPage.green,
+          ),
+        ),
+        const SizedBox(width: 10),
+        Expanded(
+          child: Text(
+            title,
+            style: const TextStyle(
+              fontSize: 14,
+              fontWeight: FontWeight.w600,
+              color: TravelExpensesPage.dark,
+            ),
+          ),
+        ),
+        if (trailing != null) trailing!,
+      ],
     );
   }
 }

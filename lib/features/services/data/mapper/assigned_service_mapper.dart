@@ -20,6 +20,7 @@ class AssignedServiceMapper {
       stops: dto.stops,
       referralId: dto.referralId,
       serviceId: dto.serviceId,
+      isFinished: dto.isFinished,
     );
   }
 }

@@ -13,6 +13,7 @@ class AssignedService {
   final List<String> stops;
   final String referralId;
   final String serviceId;
+  final bool isFinished;
 
   const AssignedService({
     required this.id,
@@ -29,5 +30,6 @@ class AssignedService {
     required this.stops,
     required this.referralId,
     required this.serviceId,
+    required this.isFinished,
   });
 }
