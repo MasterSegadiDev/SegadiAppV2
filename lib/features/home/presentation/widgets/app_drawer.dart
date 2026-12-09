@@ -79,31 +79,31 @@ class AppDrawer extends ConsumerWidget {
                     // PERFIL
                     // =================================
 
-                    DrawerMenuItem(
-                      title: 'Perfil',
-                      icon: Icons.person_outline,
-                      route: '/profile',
-                      onTap: () {
-                        context.pop();
-                        context.go('/profile');
-                      },
-                    ),
+                    // DrawerMenuItem(
+                    //   title: 'Perfil',
+                    //   icon: Icons.person_outline,
+                    //   route: '/profile',
+                    //   onTap: () {
+                    //     context.pop();
+                    //     context.go('/profile');
+                    //   },
+                    // ),
 
                     // =================================
                     // PRUEBAS
                     // =================================
 
-                    DrawerMenuItem(
-                      title: 'Pruebas servicios',
-                      icon: Icons.science_outlined,
-                      route: '/screenDevelop',
-                      onTap: () {
-                        context.pop();
-                        context.go(
-                          '/screenDevelop',
-                        );
-                      },
-                    ),
+                    // DrawerMenuItem(
+                    //   title: 'Pruebas servicios',
+                    //   icon: Icons.science_outlined,
+                    //   route: '/screenDevelop',
+                    //   onTap: () {
+                    //     context.pop();
+                    //     context.go(
+                    //       '/screenDevelop',
+                    //     );
+                    //   },
+                    // ),
 
                     const Padding(
                       padding: EdgeInsets.symmetric(
@@ -160,13 +160,10 @@ class AppDrawer extends ConsumerWidget {
                           DrawerMenuItem(
                             title: 'Servicios Finalizados',
                             icon: Icons.task_alt,
-                            route: '/services/history',
+                            route: AppRoutes.servicesFinished,
                             onTap: () {
                               context.pop();
-
-                              context.go(
-                                '/services/history',
-                              );
+                              context.go(AppRoutes.servicesFinished);
                             },
                           ),
                         ],

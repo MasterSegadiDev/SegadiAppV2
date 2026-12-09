@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:segadi/core/theme/app_colors.dart';
 import 'package:segadi/features/evidence/presentation/providers/evidence_provider.dart';
 import 'package:segadi/features/evidence/presentation/viewmodels/delivery_evidence_view_model.dart';
 import 'package:segadi/features/services/presentation/detail/arguments/service_detail_arguments.dart';
@@ -94,9 +95,9 @@ class _CaptureEvidencePageState extends ConsumerState<CaptureEvidencePage> {
     );
 
     return Scaffold(
-      backgroundColor: _background,
+      backgroundColor: AppColors.background,
       appBar: AppBar(
-        backgroundColor: _surfaceDark,
+        backgroundColor: AppColors.surfaceDark,
         foregroundColor: Colors.white,
         elevation: 0,
         scrolledUnderElevation: 0,
@@ -161,12 +162,12 @@ class _CaptureEvidencePageState extends ConsumerState<CaptureEvidencePage> {
                 horizontal: 16,
                 vertical: 12,
               ),
-              color: _primaryGreenSoft,
+              color: AppColors.primaryGreenSoft,
               child: const Row(
                 children: [
                   Icon(
                     Icons.local_shipping_outlined,
-                    color: _primaryGreen,
+                    color: AppColors.primaryGreen,
                     size: 18,
                   ),
                   SizedBox(width: 10),
@@ -176,7 +177,7 @@ class _CaptureEvidencePageState extends ConsumerState<CaptureEvidencePage> {
                       fontSize: 13,
                       fontWeight: FontWeight.bold,
                       letterSpacing: .5,
-                      color: _surfaceDark,
+                      color: AppColors.surfaceDark,
                     ),
                   ),
                 ],
@@ -191,12 +192,12 @@ class _CaptureEvidencePageState extends ConsumerState<CaptureEvidencePage> {
                     height: 44,
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
-                      color: _primaryGreenSoft,
+                      color: AppColors.primaryGreenSoft,
                       borderRadius: BorderRadius.circular(11),
                     ),
                     child: const Icon(
                       Icons.receipt_long_outlined,
-                      color: _primaryGreen,
+                      color: AppColors.primaryGreen,
                       size: 21,
                     ),
                   ),
@@ -209,7 +210,7 @@ class _CaptureEvidencePageState extends ConsumerState<CaptureEvidencePage> {
                           'Remisión',
                           style: TextStyle(
                             fontSize: 11,
-                            color: _textSecondary,
+                            color: AppColors.textSecondary,
                           ),
                         ),
                         const SizedBox(height: 2),
@@ -218,7 +219,7 @@ class _CaptureEvidencePageState extends ConsumerState<CaptureEvidencePage> {
                           style: const TextStyle(
                             fontSize: 17,
                             fontWeight: FontWeight.w700,
-                            color: _textPrimary,
+                            color: AppColors.textPrimary,
                           ),
                         ),
                       ],
@@ -248,13 +249,13 @@ class _CaptureEvidencePageState extends ConsumerState<CaptureEvidencePage> {
           height: 30,
           alignment: Alignment.center,
           decoration: BoxDecoration(
-            color: _primaryGreenSoft,
+            color: AppColors.primaryGreenSoft,
             borderRadius: BorderRadius.circular(8),
           ),
           child: Icon(
             icon,
             size: 16,
-            color: _primaryGreen,
+            color: AppColors.primaryGreen,
           ),
         ),
         const SizedBox(width: 10),
@@ -263,7 +264,7 @@ class _CaptureEvidencePageState extends ConsumerState<CaptureEvidencePage> {
           style: const TextStyle(
             fontSize: 14,
             fontWeight: FontWeight.w600,
-            color: _textPrimary,
+            color: AppColors.textPrimary,
           ),
         ),
       ],
@@ -293,7 +294,7 @@ class _CaptureEvidencePageState extends ConsumerState<CaptureEvidencePage> {
                       'Evidencias agregadas',
                       style: TextStyle(
                         fontSize: 11,
-                        color: _textSecondary,
+                        color: AppColors.textSecondary,
                       ),
                     ),
                     SizedBox(height: 2),
@@ -302,7 +303,7 @@ class _CaptureEvidencePageState extends ConsumerState<CaptureEvidencePage> {
                       style: TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.w600,
-                        color: _textPrimary,
+                        color: AppColors.textPrimary,
                       ),
                     ),
                   ],
@@ -314,7 +315,7 @@ class _CaptureEvidencePageState extends ConsumerState<CaptureEvidencePage> {
                   vertical: 5,
                 ),
                 decoration: BoxDecoration(
-                  color: _primaryGreenSoft,
+                  color: AppColors.primaryGreenSoft,
                   borderRadius: BorderRadius.circular(20),
                 ),
                 child: Text(
@@ -323,7 +324,7 @@ class _CaptureEvidencePageState extends ConsumerState<CaptureEvidencePage> {
                   style: const TextStyle(
                     fontSize: 11,
                     fontWeight: FontWeight.w700,
-                    color: _primaryGreen,
+                    color: AppColors.primaryGreen,
                   ),
                 ),
               ),
@@ -357,10 +358,10 @@ class _CaptureEvidencePageState extends ConsumerState<CaptureEvidencePage> {
       child: OutlinedButton.icon(
         onPressed: enabled ? _scanEvidence : null,
         style: OutlinedButton.styleFrom(
-          foregroundColor: _primaryGreen,
+          foregroundColor: AppColors.primaryGreen,
           disabledForegroundColor: _textMuted,
           side: BorderSide(
-            color: enabled ? _primaryGreen : _border,
+            color: enabled ? AppColors.primaryGreen : _border,
           ),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12),
@@ -372,7 +373,7 @@ class _CaptureEvidencePageState extends ConsumerState<CaptureEvidencePage> {
                 height: 18,
                 child: CircularProgressIndicator(
                   strokeWidth: 2,
-                  color: _primaryGreen,
+                  color: AppColors.primaryGreen,
                 ),
               )
             : const Icon(
@@ -406,7 +407,7 @@ class _CaptureEvidencePageState extends ConsumerState<CaptureEvidencePage> {
         vertical: 24,
       ),
       decoration: BoxDecoration(
-        color: _background,
+        color: AppColors.background,
         borderRadius: BorderRadius.circular(14),
         border: Border.all(
           color: _border,
@@ -419,20 +420,20 @@ class _CaptureEvidencePageState extends ConsumerState<CaptureEvidencePage> {
             height: 52,
             alignment: Alignment.center,
             decoration: const BoxDecoration(
-              color: _primaryGreenSoft,
+              color: AppColors.primaryGreenSoft,
               shape: BoxShape.circle,
             ),
             child: const Icon(
               Icons.description_outlined,
               size: 24,
-              color: _primaryGreen,
+              color: AppColors.primaryGreen,
             ),
           ),
           const SizedBox(height: 12),
           const Text(
             'Aún no hay evidencias',
             style: TextStyle(
-              color: _textPrimary,
+              color: AppColors.textPrimary,
               fontSize: 13,
               fontWeight: FontWeight.w600,
             ),
@@ -442,7 +443,7 @@ class _CaptureEvidencePageState extends ConsumerState<CaptureEvidencePage> {
             'Escanea al menos un documento para continuar.',
             textAlign: TextAlign.center,
             style: TextStyle(
-              color: _textSecondary,
+              color: AppColors.textSecondary,
               fontSize: 12,
               height: 1.35,
             ),
@@ -493,7 +494,7 @@ class _CaptureEvidencePageState extends ConsumerState<CaptureEvidencePage> {
         color: Colors.white,
         borderRadius: BorderRadius.circular(12),
         border: Border.all(
-          color: _border,
+          color: AppColors.border,
         ),
       ),
       child: Row(
@@ -502,7 +503,7 @@ class _CaptureEvidencePageState extends ConsumerState<CaptureEvidencePage> {
             width: 52,
             height: 52,
             decoration: BoxDecoration(
-              color: _primaryGreenSoft,
+              color: AppColors.primaryGreenSoft,
               borderRadius: BorderRadius.circular(10),
             ),
             child: firstPage != null
@@ -514,14 +515,14 @@ class _CaptureEvidencePageState extends ConsumerState<CaptureEvidencePage> {
                       errorBuilder: (_, __, ___) {
                         return const Icon(
                           Icons.description_outlined,
-                          color: _primaryGreen,
+                          color: AppColors.primaryGreen,
                         );
                       },
                     ),
                   )
                 : const Icon(
                     Icons.description_outlined,
-                    color: _primaryGreen,
+                    color: AppColors.primaryGreen,
                   ),
           ),
           const SizedBox(width: 12),
@@ -534,7 +535,7 @@ class _CaptureEvidencePageState extends ConsumerState<CaptureEvidencePage> {
                   style: const TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w600,
-                    color: _textPrimary,
+                    color: AppColors.textPrimary,
                   ),
                 ),
                 const SizedBox(height: 3),
@@ -542,7 +543,7 @@ class _CaptureEvidencePageState extends ConsumerState<CaptureEvidencePage> {
                   pages.length == 1 ? '1 página' : '${pages.length} páginas',
                   style: const TextStyle(
                     fontSize: 11,
-                    color: _textSecondary,
+                    color: AppColors.textSecondary,
                   ),
                 ),
               ],
@@ -554,12 +555,12 @@ class _CaptureEvidencePageState extends ConsumerState<CaptureEvidencePage> {
                 ? null
                 : () => _removeEvidence(index),
             style: IconButton.styleFrom(
-              backgroundColor: _errorRed.withOpacity(.07),
+              backgroundColor: _errorRed.withValues(alpha: .07),
             ),
             icon: const Icon(
               Icons.delete_outline,
               size: 19,
-              color: _errorRed,
+              color: AppColors.errorRed,
             ),
           ),
         ],
@@ -585,7 +586,7 @@ class _CaptureEvidencePageState extends ConsumerState<CaptureEvidencePage> {
             style: TextStyle(
               fontSize: 11,
               fontWeight: FontWeight.w500,
-              color: _textSecondary,
+              color: AppColors.textSecondary,
             ),
           ),
           const SizedBox(height: 8),
@@ -599,21 +600,21 @@ class _CaptureEvidencePageState extends ConsumerState<CaptureEvidencePage> {
               hintText: 'Agrega alguna observación sobre la entrega...',
               hintStyle: const TextStyle(
                 fontSize: 12,
-                color: _textMuted,
+                color: AppColors.textMuted,
               ),
               filled: true,
-              fillColor: _background,
+              fillColor: AppColors.background,
               contentPadding: const EdgeInsets.all(14),
               enabledBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12),
                 borderSide: const BorderSide(
-                  color: _border,
+                  color: AppColors.border,
                 ),
               ),
               focusedBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12),
                 borderSide: const BorderSide(
-                  color: _primaryGreen,
+                  color: AppColors.primaryGreen,
                   width: 1.4,
                 ),
               ),
@@ -640,10 +641,10 @@ class _CaptureEvidencePageState extends ConsumerState<CaptureEvidencePage> {
       child: ElevatedButton(
         onPressed: canSubmit ? _processSubmission : null,
         style: ElevatedButton.styleFrom(
-          backgroundColor: _primaryGreen,
+          backgroundColor: AppColors.primaryGreen,
           foregroundColor: Colors.white,
-          disabledBackgroundColor: _border,
-          disabledForegroundColor: _textMuted,
+          disabledBackgroundColor: AppColors.border,
+          disabledForegroundColor: AppColors.textMuted,
           elevation: 0,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12),
@@ -780,7 +781,7 @@ class _CaptureEvidencePageState extends ConsumerState<CaptureEvidencePage> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(message),
-        backgroundColor: _errorRed,
+        backgroundColor: AppColors.errorRed,
         behavior: SnackBarBehavior.floating,
       ),
     );
@@ -802,7 +803,7 @@ class _CaptureEvidencePageState extends ConsumerState<CaptureEvidencePage> {
       borderRadius: BorderRadius.circular(16),
       boxShadow: [
         BoxShadow(
-          color: _surfaceDark.withOpacity(.05),
+          color: AppColors.surfaceDark.withValues(alpha: .05),
           blurRadius: 10,
           offset: const Offset(0, 4),
         ),

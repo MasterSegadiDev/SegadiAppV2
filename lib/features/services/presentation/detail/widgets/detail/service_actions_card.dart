@@ -159,7 +159,7 @@ class _ActionButton extends StatelessWidget {
     return Material(
       color: item.enabled
           ? Theme.of(context).cardColor
-          : Colors.grey.withOpacity(0.08),
+          : Colors.grey.withValues(alpha: 0.08),
       borderRadius: BorderRadius.circular(12),
       child: InkWell(
         onTap: item.enabled ? onTap : null,
@@ -169,7 +169,7 @@ class _ActionButton extends StatelessWidget {
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(12),
             border: Border.all(
-              color: Colors.grey.withOpacity(0.2),
+              color: Colors.grey.withValues(alpha: 0.2),
             ),
           ),
           child: wide

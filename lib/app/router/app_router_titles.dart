@@ -8,6 +8,7 @@ class AppRouteTitles {
     '/evidence/eir': 'Enviar Envidencia Entrega Contenedor',
     '/maintenance': 'Mantenimiento de unidades',
     '/maintenance-reports': 'Mis Reportes de mantenimiento',
+    '/services-finished': 'Servicios finalizados',
   };
 
   static String forPath(String path) {

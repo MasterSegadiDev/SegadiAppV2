@@ -16,6 +16,7 @@ import 'package:segadi/features/maintenance/presentation/pages/maintenance_unit_
 import 'package:segadi/features/services/presentation/detail/arguments/service_detail_arguments.dart';
 import 'package:segadi/features/services/presentation/detail/pages/service_detail_page.dart';
 import 'package:segadi/features/services/presentation/list/pages/services_page.dart';
+import 'package:segadi/features/services_finished/presentation/list/pages/services_page.dart';
 import 'package:segadi/features/travel_expenses/presentation/pages/travel_expenses_page.dart';
 
 import '../../features/auth/presentation/screens/login_screen.dart';
@@ -164,6 +165,12 @@ final routerProvider = Provider<GoRouter>(
           builder: (context, state) {
             return MaintenanceReportsPage();
           },
+        ),
+        GoRoute(
+          path: AppRoutes.servicesFinished,
+          builder: (context, state) => const MainLayout(
+            child: ServicesPageFinished(),
+          ),
         ),
       ],
     );

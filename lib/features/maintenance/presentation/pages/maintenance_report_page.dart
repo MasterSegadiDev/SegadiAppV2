@@ -148,7 +148,6 @@ class _MaintenanceReportPageState extends ConsumerState<MaintenanceReportPage> {
       // Aquí puedes navegar a Mis reportes.
     } catch (error) {
       if (!mounted) return;
-      debugPrint('Error Fracttal: ${error}');
       _showMessage(
         'No se pudo completar el reporte: $error',
       );

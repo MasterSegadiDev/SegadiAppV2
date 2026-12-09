@@ -347,9 +347,4 @@ class ServiceDetailViewModel extends ChangeNotifier {
     error = null;
     notifyListeners();
   }
-
-  @override
-  void dispose() {
-    super.dispose();
-  }
 }

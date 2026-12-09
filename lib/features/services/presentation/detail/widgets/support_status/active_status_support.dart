@@ -40,10 +40,10 @@ class _ActiveSupportStatusState extends State<ActiveSupportStatus> {
       margin: const EdgeInsets.fromLTRB(18, 16, 18, 0),
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: Colors.orange.withOpacity(0.08),
+        color: Colors.orange.withValues(alpha: 0.08),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(
-          color: Colors.orange.withOpacity(0.25),
+          color: Colors.orange.withValues(alpha: 0.25),
         ),
       ),
       child: Column(
@@ -55,7 +55,7 @@ class _ActiveSupportStatusState extends State<ActiveSupportStatus> {
                 width: 38,
                 height: 38,
                 decoration: BoxDecoration(
-                  color: Colors.orange.withOpacity(0.12),
+                  color: Colors.orange.withValues(alpha: 0.12),
                   shape: BoxShape.circle,
                 ),
                 child: const Icon(

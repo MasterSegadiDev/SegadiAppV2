@@ -34,16 +34,6 @@ class _MaintenanceReportsPageState
     });
   }
 
-  bool _isResolved(MaintenanceReport report) {
-    return report.idStatus == 4 || report.idStatus == 6;
-  }
-
-  bool _isOtherClosed(MaintenanceReport report) {
-    return report.idStatus == 5 ||
-        report.idStatus == 9 ||
-        report.idStatus == 12;
-  }
-
   String _statusLabel(MaintenanceReport report) {
     switch (report.idStatus) {
       case 1:

@@ -20,8 +20,7 @@ class UnauthorizedFailure extends Failure {
 }
 
 class ServerFailure extends Failure {
-  const ServerFailure(String message)
-      : super(message); // Aquí pasamos el error del API
+  const ServerFailure(super.message); // Aquí pasamos el error del API
 }
 
 class UnknownFailure extends Failure {

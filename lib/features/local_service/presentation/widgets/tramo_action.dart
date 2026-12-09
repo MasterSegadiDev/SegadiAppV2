@@ -84,8 +84,6 @@ class TramoAction extends ConsumerWidget {
       // ESPERANDO GRUA
       // ============================================
 
-      // TramoStatus.esperandoGrua => const _WaitingCraneView(),
-
       TramoStatus.esperandoGrua => _StatusButton(
           text: 'Maniobra finalizada',
           icon: Icons.precision_manufacturing_outlined,
@@ -229,57 +227,6 @@ class _UpdatingStatusView extends StatelessWidget {
             SizedBox(width: 16),
             Text(
               'Actualizando estado...',
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-// ============================================================
-// ESPERANDO GRÚA
-// ============================================================
-
-class _WaitingCraneView extends ConsumerWidget {
-  const _WaitingCraneView();
-
-  @override
-  Widget build(
-    BuildContext context,
-    WidgetRef ref,
-  ) {
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          children: [
-            const Icon(
-              Icons.precision_manufacturing_outlined,
-              size: 48,
-            ),
-            const SizedBox(height: 16),
-            Text(
-              'Esperando maniobra',
-              style: Theme.of(context).textTheme.titleLarge,
-            ),
-            const SizedBox(height: 8),
-            const Text(
-              'La maniobra de grúa está '
-              'pendiente.',
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: 20),
-            OutlinedButton.icon(
-              onPressed: () {
-                ref
-                    .read(
-                      tramoProvider.notifier,
-                    )
-                    .refresh();
-              },
-              icon: const Icon(Icons.refresh),
-              label: const Text('Actualizar'),
             ),
           ],
         ),

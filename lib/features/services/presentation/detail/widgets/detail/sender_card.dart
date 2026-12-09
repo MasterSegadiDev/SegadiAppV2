@@ -102,7 +102,7 @@ class PersonCard extends StatelessWidget {
                     height: 30,
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
-                      color: Colors.white.withOpacity(.75),
+                      color: Colors.white.withValues(alpha: .75),
                       borderRadius: BorderRadius.circular(8),
                     ),
                     child: FaIcon(

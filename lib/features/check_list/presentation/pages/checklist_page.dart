@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:segadi/core/presentation/dialogs/app_dialog.dart';
+import 'package:segadi/core/theme/app_colors.dart';
 import 'package:segadi/features/check_list/presentation/models/checklist_arguments.dart';
 
 import '../../../../app/di/injection_container.dart';
@@ -9,21 +10,6 @@ import '../viewmodels/checklist_viewmodel.dart';
 
 import '../widgets/checklist_card.dart';
 import '../widgets/checklist_footer.dart';
-
-class _C {
-  static const background = Color(0xFFF7F8F6);
-  static const surfaceDark = Color(0xFF101812);
-
-  static const primaryGreen = Color(0xFF1E7A3C);
-  static const primaryGreenSoft = Color(0xFFE1F0E3);
-
-  static const textPrimary = Color(0xFF101812);
-  static const textSecondary = Color(0xFF6B6B66);
-  static const textMuted = Color(0xFF9A9A94);
-
-  static const border = Color(0xFFE0E0DA);
-  static const errorRed = Color(0xFFB23A3A);
-}
 
 class ChecklistPage extends StatelessWidget {
   final ChecklistArguments arguments;
@@ -60,19 +46,19 @@ class _ChecklistView extends StatelessWidget {
 
     if (vm.isLoading) {
       return const Scaffold(
-        backgroundColor: _C.background,
+        backgroundColor: AppColors.background,
         body: Center(
           child: CircularProgressIndicator(
-            color: _C.primaryGreen,
+            color: AppColors.primaryGreen,
           ),
         ),
       );
     }
 
     return Scaffold(
-      backgroundColor: _C.background,
+      backgroundColor: AppColors.background,
       appBar: AppBar(
-        backgroundColor: _C.surfaceDark,
+        backgroundColor: AppColors.surfaceDark,
         foregroundColor: Colors.white,
         elevation: 0,
         toolbarHeight: 78,
@@ -95,14 +81,14 @@ class _ChecklistView extends StatelessWidget {
                 Icon(
                   Icons.confirmation_number_outlined,
                   size: 14,
-                  color: Colors.white.withOpacity(.75),
+                  color: Colors.white.withValues(alpha: .75),
                 ),
                 const SizedBox(width: 5),
                 Text(
                   'Servicio: ${arguments.serviceNumber}',
                   style: TextStyle(
                     fontSize: 12,
-                    color: Colors.white.withOpacity(.75),
+                    color: Colors.white.withValues(alpha: .75),
                     fontWeight: FontWeight.w500,
                   ),
                 ),
@@ -134,12 +120,12 @@ class _ChecklistView extends StatelessWidget {
                 color: Colors.white,
                 border: Border(
                   top: BorderSide(
-                    color: _C.border.withOpacity(.7),
+                    color: AppColors.border.withValues(alpha: .7),
                   ),
                 ),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withOpacity(.04),
+                    color: Colors.black.withValues(alpha: .04),
                     blurRadius: 14,
                     offset: const Offset(0, -4),
                   ),

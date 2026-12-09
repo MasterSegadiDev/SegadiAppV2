@@ -30,4 +30,6 @@ abstract final class AppRoutes {
   static const maintenanceReport = '/maintenance/report';
 
   static const maintenanceReports = '/maintenance-reports';
+
+  static const String servicesFinished = '/services-finished';
 }

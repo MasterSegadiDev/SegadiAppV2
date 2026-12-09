@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:segadi/core/theme/app_colors.dart';
 
 import '../../domain/entities/checklist_checkpoint_entity.dart';
 
@@ -12,12 +13,6 @@ class ChecklistOption extends StatelessWidget {
     required this.onChanged,
   });
 
-  static const _green = Color(0xFF1E7A3C);
-  static const _greenSoft = Color(0xFFE1F0E3);
-  static const _text = Color(0xFF101812);
-  static const _secondary = Color(0xFF6B6B66);
-  static const _border = Color(0xFFE0E0DA);
-
   @override
   Widget build(BuildContext context) {
     final selected = checkpoint.result;
@@ -25,15 +20,15 @@ class ChecklistOption extends StatelessWidget {
     return AnimatedContainer(
       duration: const Duration(milliseconds: 200),
       decoration: BoxDecoration(
-        color: selected ? _greenSoft : Colors.white,
+        color: selected ? AppColors.primaryGreenSoft : Colors.white,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
-          color: selected ? _green : _border,
+          color: selected ? AppColors.primaryGreen : AppColors.border,
           width: selected ? 1.3 : 1,
         ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(.035),
+            color: Colors.black.withValues(alpha: .035),
             blurRadius: 10,
             offset: const Offset(0, 3),
           ),
@@ -56,12 +51,14 @@ class ChecklistOption extends StatelessWidget {
                   width: 38,
                   height: 38,
                   decoration: BoxDecoration(
-                    color: selected ? _green : const Color(0xFFF7F8F6),
+                    color: selected
+                        ? AppColors.primaryGreen
+                        : const Color(0xFFF7F8F6),
                     borderRadius: BorderRadius.circular(11),
                   ),
                   child: Icon(
                     selected ? Icons.check_rounded : Icons.circle_outlined,
-                    color: selected ? Colors.white : _secondary,
+                    color: selected ? Colors.white : AppColors.textSecondary,
                     size: 21,
                   ),
                 ),
@@ -72,7 +69,7 @@ class ChecklistOption extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 14,
                       height: 1.4,
-                      color: _text,
+                      color: AppColors.surfaceDark,
                       fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
                     ),
                   ),
@@ -83,7 +80,7 @@ class ChecklistOption extends StatelessWidget {
                   onChanged: (value) {
                     onChanged(value ?? false);
                   },
-                  activeColor: _green,
+                  activeColor: AppColors.primaryGreen,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(5),
                   ),

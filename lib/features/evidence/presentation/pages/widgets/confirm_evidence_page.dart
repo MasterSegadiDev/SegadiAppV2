@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
+import 'package:segadi/core/theme/app_colors.dart';
 import 'package:segadi/features/evidence/presentation/providers/confirmation_provider.dart';
 import 'package:segadi/features/evidence/presentation/viewmodels/delivery_confirmation_view_model.dart';
 import 'package:segadi/features/services/presentation/detail/arguments/service_detail_arguments.dart';
@@ -29,27 +30,6 @@ class _ConfirmEvidencePageState extends ConsumerState<ConfirmEvidencePage> {
 
   bool _initialized = false;
   bool _sending = false;
-
-  // ============================================================
-  // COLORES
-  // ============================================================
-
-  static const _background = Color(0xFFF7F8F6);
-  static const _surfaceDark = Color(0xFF101812);
-
-  static const _primaryGreen = Color(0xFF1E7A3C);
-  static const _primaryGreenSoft = Color(0xFFE1F0E3);
-
-  static const _textPrimary = Color(0xFF101812);
-  static const _textSecondary = Color(0xFF6B6B66);
-  static const _textMuted = Color(0xFF9A9A94);
-
-  static const _border = Color(0xFFE0E0DA);
-  static const _errorRed = Color(0xFFB23A3A);
-
-  // ============================================================
-  // INIT
-  // ============================================================
 
   @override
   void initState() {
@@ -141,9 +121,9 @@ class _ConfirmEvidencePageState extends ConsumerState<ConfirmEvidencePage> {
     );
 
     return Scaffold(
-      backgroundColor: _background,
+      backgroundColor: AppColors.background,
       appBar: AppBar(
-        backgroundColor: _surfaceDark,
+        backgroundColor: AppColors.surfaceDark,
         foregroundColor: Colors.white,
         elevation: 0,
         scrolledUnderElevation: 0,
@@ -208,12 +188,12 @@ class _ConfirmEvidencePageState extends ConsumerState<ConfirmEvidencePage> {
                 horizontal: 16,
                 vertical: 12,
               ),
-              color: _primaryGreenSoft,
+              color: AppColors.primaryGreenSoft,
               child: const Row(
                 children: [
                   Icon(
                     Icons.assignment_turned_in_outlined,
-                    color: _primaryGreen,
+                    color: AppColors.primaryGreen,
                     size: 18,
                   ),
                   SizedBox(width: 10),
@@ -223,7 +203,7 @@ class _ConfirmEvidencePageState extends ConsumerState<ConfirmEvidencePage> {
                       fontSize: 13,
                       fontWeight: FontWeight.bold,
                       letterSpacing: .5,
-                      color: _surfaceDark,
+                      color: AppColors.surfaceDark,
                     ),
                   ),
                 ],
@@ -238,12 +218,12 @@ class _ConfirmEvidencePageState extends ConsumerState<ConfirmEvidencePage> {
                     height: 44,
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
-                      color: _primaryGreenSoft,
+                      color: AppColors.primaryGreenSoft,
                       borderRadius: BorderRadius.circular(11),
                     ),
                     child: const Icon(
                       Icons.receipt_long_outlined,
-                      color: _primaryGreen,
+                      color: AppColors.primaryGreen,
                       size: 21,
                     ),
                   ),
@@ -256,7 +236,7 @@ class _ConfirmEvidencePageState extends ConsumerState<ConfirmEvidencePage> {
                           'Remisión',
                           style: TextStyle(
                             fontSize: 11,
-                            color: _textSecondary,
+                            color: AppColors.textSecondary,
                           ),
                         ),
                         const SizedBox(height: 2),
@@ -265,7 +245,7 @@ class _ConfirmEvidencePageState extends ConsumerState<ConfirmEvidencePage> {
                           style: const TextStyle(
                             fontSize: 17,
                             fontWeight: FontWeight.w700,
-                            color: _textPrimary,
+                            color: AppColors.textPrimary,
                           ),
                         ),
                       ],
@@ -295,13 +275,13 @@ class _ConfirmEvidencePageState extends ConsumerState<ConfirmEvidencePage> {
           height: 30,
           alignment: Alignment.center,
           decoration: BoxDecoration(
-            color: _primaryGreenSoft,
+            color: AppColors.primaryGreenSoft,
             borderRadius: BorderRadius.circular(8),
           ),
           child: Icon(
             icon,
             size: 16,
-            color: _primaryGreen,
+            color: AppColors.primaryGreen,
           ),
         ),
         const SizedBox(width: 10),
@@ -310,7 +290,7 @@ class _ConfirmEvidencePageState extends ConsumerState<ConfirmEvidencePage> {
           style: const TextStyle(
             fontSize: 14,
             fontWeight: FontWeight.w600,
-            color: _textPrimary,
+            color: AppColors.textPrimary,
           ),
         ),
       ],
@@ -343,7 +323,7 @@ class _ConfirmEvidencePageState extends ConsumerState<ConfirmEvidencePage> {
             style: TextStyle(
               fontSize: 11,
               fontWeight: FontWeight.w500,
-              color: _textSecondary,
+              color: AppColors.textSecondary,
             ),
           ),
           const SizedBox(height: 7),
@@ -354,16 +334,16 @@ class _ConfirmEvidencePageState extends ConsumerState<ConfirmEvidencePage> {
             decoration: InputDecoration(
               hintText: 'Ingresa el nombre completo',
               hintStyle: const TextStyle(
-                color: _textMuted,
+                color: AppColors.textMuted,
                 fontSize: 13,
               ),
               prefixIcon: const Icon(
                 Icons.person_outline,
-                color: _primaryGreen,
+                color: AppColors.primaryGreen,
                 size: 20,
               ),
               filled: true,
-              fillColor: _background,
+              fillColor: AppColors.background,
               contentPadding: const EdgeInsets.symmetric(
                 horizontal: 14,
                 vertical: 14,
@@ -371,13 +351,13 @@ class _ConfirmEvidencePageState extends ConsumerState<ConfirmEvidencePage> {
               enabledBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12),
                 borderSide: const BorderSide(
-                  color: _border,
+                  color: AppColors.border,
                 ),
               ),
               focusedBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12),
                 borderSide: const BorderSide(
-                  color: _primaryGreen,
+                  color: AppColors.primaryGreen,
                   width: 1.4,
                 ),
               ),
@@ -420,10 +400,10 @@ class _ConfirmEvidencePageState extends ConsumerState<ConfirmEvidencePage> {
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: _background,
+        color: AppColors.background,
         borderRadius: BorderRadius.circular(12),
         border: Border.all(
-          color: _border,
+          color: AppColors.border,
         ),
       ),
       child: Row(
@@ -433,13 +413,13 @@ class _ConfirmEvidencePageState extends ConsumerState<ConfirmEvidencePage> {
             height: 32,
             alignment: Alignment.center,
             decoration: BoxDecoration(
-              color: _primaryGreenSoft,
+              color: AppColors.primaryGreenSoft,
               borderRadius: BorderRadius.circular(8),
             ),
             child: Icon(
               icon,
               size: 15,
-              color: _primaryGreen,
+              color: AppColors.primaryGreen,
             ),
           ),
           const SizedBox(width: 9),
@@ -451,7 +431,7 @@ class _ConfirmEvidencePageState extends ConsumerState<ConfirmEvidencePage> {
                   label,
                   style: const TextStyle(
                     fontSize: 10,
-                    color: _textSecondary,
+                    color: AppColors.textSecondary,
                   ),
                 ),
                 const SizedBox(height: 2),
@@ -460,7 +440,7 @@ class _ConfirmEvidencePageState extends ConsumerState<ConfirmEvidencePage> {
                   style: const TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w600,
-                    color: _textPrimary,
+                    color: AppColors.textPrimary,
                   ),
                 ),
               ],
@@ -488,13 +468,13 @@ class _ConfirmEvidencePageState extends ConsumerState<ConfirmEvidencePage> {
                 horizontal: 16,
                 vertical: 12,
               ),
-              color: _primaryGreenSoft,
+              color: AppColors.primaryGreenSoft,
               child: const Row(
                 children: [
                   Icon(
                     Icons.gesture_outlined,
                     size: 17,
-                    color: _primaryGreen,
+                    color: AppColors.primaryGreen,
                   ),
                   SizedBox(width: 9),
                   Expanded(
@@ -503,7 +483,7 @@ class _ConfirmEvidencePageState extends ConsumerState<ConfirmEvidencePage> {
                       style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
-                        color: _textPrimary,
+                        color: AppColors.textPrimary,
                       ),
                     ),
                   ),
@@ -517,7 +497,7 @@ class _ConfirmEvidencePageState extends ConsumerState<ConfirmEvidencePage> {
             ),
             const Divider(
               height: 1,
-              color: _border,
+              color: AppColors.border,
             ),
             Padding(
               padding: const EdgeInsets.symmetric(
@@ -531,14 +511,14 @@ class _ConfirmEvidencePageState extends ConsumerState<ConfirmEvidencePage> {
                       'Firma de conformidad',
                       style: TextStyle(
                         fontSize: 11,
-                        color: _textMuted,
+                        color: AppColors.textMuted,
                       ),
                     ),
                   ),
                   TextButton.icon(
                     onPressed: _sending ? null : _clearSignature,
                     style: TextButton.styleFrom(
-                      foregroundColor: _errorRed,
+                      foregroundColor: AppColors.errorRed,
                     ),
                     icon: const Icon(
                       Icons.delete_outline,
@@ -578,10 +558,10 @@ class _ConfirmEvidencePageState extends ConsumerState<ConfirmEvidencePage> {
       child: ElevatedButton(
         onPressed: canSubmit ? _processSubmission : null,
         style: ElevatedButton.styleFrom(
-          backgroundColor: _primaryGreen,
+          backgroundColor: AppColors.primaryGreen,
           foregroundColor: Colors.white,
-          disabledBackgroundColor: _border,
-          disabledForegroundColor: _textMuted,
+          disabledBackgroundColor: AppColors.border,
+          disabledForegroundColor: AppColors.textMuted,
           elevation: 0,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12),
@@ -694,7 +674,7 @@ class _ConfirmEvidencePageState extends ConsumerState<ConfirmEvidencePage> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(message),
-        backgroundColor: _errorRed,
+        backgroundColor: AppColors.errorRed,
         behavior: SnackBarBehavior.floating,
       ),
     );
@@ -716,7 +696,7 @@ class _ConfirmEvidencePageState extends ConsumerState<ConfirmEvidencePage> {
       borderRadius: BorderRadius.circular(16),
       boxShadow: [
         BoxShadow(
-          color: _surfaceDark.withOpacity(.05),
+          color: AppColors.surfaceDark.withValues(alpha: .05),
           blurRadius: 10,
           offset: const Offset(0, 4),
         ),

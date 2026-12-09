@@ -21,7 +21,7 @@ class ServiceHeaderCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(
-            color: _dark.withOpacity(.05),
+            color: _dark.withValues(alpha: .05),
             blurRadius: 10,
             offset: const Offset(0, 4),
           ),

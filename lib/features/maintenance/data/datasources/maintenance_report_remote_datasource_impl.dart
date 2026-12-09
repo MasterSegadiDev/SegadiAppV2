@@ -11,6 +11,7 @@ class MaintenanceReportRemoteDataSourceImpl
 
   final FracttalApiClient _client;
 
+  @override
   Future<List<MaintenanceReportModel>> getReports({
     required String codeCreator,
   }) async {
@@ -24,6 +25,7 @@ class MaintenanceReportRemoteDataSourceImpl
     return _parseReports(response.data);
   }
 
+  @override
   Future<MaintenanceReportModel> getReportDetail({
     required int code,
   }) async {

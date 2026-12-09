@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:segadi/core/theme/app_colors.dart';
 
 class ChecklistFooter extends StatelessWidget {
   final bool isSaving;
@@ -11,8 +12,6 @@ class ChecklistFooter extends StatelessWidget {
     required this.canSave,
     required this.onSave,
   });
-
-  static const _green = Color(0xFF1E7A3C);
 
   @override
   Widget build(BuildContext context) {
@@ -34,7 +33,7 @@ class ChecklistFooter extends StatelessWidget {
           ),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(.045),
+              color: Colors.black.withValues(alpha: .045),
               blurRadius: 14,
               offset: const Offset(0, -4),
             ),
@@ -46,7 +45,7 @@ class ChecklistFooter extends StatelessWidget {
           child: ElevatedButton(
             onPressed: (!isSaving && canSave) ? onSave : null,
             style: ElevatedButton.styleFrom(
-              backgroundColor: _green,
+              backgroundColor: AppColors.primaryGreen,
               foregroundColor: Colors.white,
               disabledBackgroundColor: const Color(0xFFE0E0DA),
               disabledForegroundColor: const Color(0xFF9A9A94),
