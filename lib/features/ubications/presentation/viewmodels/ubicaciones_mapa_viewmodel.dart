@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 
-import 'package:segadi/features/ubications/domain/entities/movimiento_entity.dart';
+import 'package:segadi/features/ubications/domain/entities/container_movement_entity.dart';
 import 'package:segadi/features/ubications/domain/entities/movimiento_registro.dart';
+import 'package:segadi/features/ubications/domain/entities/register_container_movement.dart';
 import 'package:segadi/features/ubications/domain/entities/ubicacion_entity.dart';
 
 import 'package:segadi/features/ubications/domain/usecases/get_mapa_ubicaciones_usecase.dart';
@@ -14,7 +15,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 class UbicacionesMapaViewModel extends ChangeNotifier {
   final GetMapaUbicacionesUseCase getMapaUbicacionesUseCase;
-
   final RegistrarMovimientoUseCase registrarMovimientoUseCase;
 
   UbicacionesMapaViewModel({
@@ -269,17 +269,17 @@ class UbicacionesMapaViewModel extends ChangeNotifier {
   */
 
   Future<void> iniciarMovimiento(
-    MovimientoEntity movimiento,
+    ContainerMovementEntity movimiento,
   ) async {
     _emit(
       state.copyWith(
         ordenActiva: movimiento,
-        tipoMovimiento: movimiento.tipo,
+        tipoMovimiento: movimiento.tipoMovimientoEnum,
         paso: PasoMovimiento.validarOrden,
       ),
     );
 
-    switch (movimiento.tipo) {
+    switch (movimiento.tipoMovimientoEnum) {
       case TipoMovimiento.pisoCamion:
         await iniciarPisoCamion(movimiento);
         break;
@@ -314,12 +314,15 @@ class UbicacionesMapaViewModel extends ChangeNotifier {
   */
 
   bool validarSerie(
-    MovimientoEntity mov,
+    ContainerMovementEntity movimiento,
     UbicacionEntity ubicacion,
   ) {
     final serieMapa = (ubicacion.serie ?? '').trim().toUpperCase();
+    final serieOrden = movimiento.serieObjetivo.trim().toUpperCase();
 
-    final serieOrden = mov.serieObjetivo.trim().toUpperCase();
+    if (serieOrden.isEmpty) {
+      return false;
+    }
 
     return serieMapa == serieOrden;
   }
@@ -331,7 +334,7 @@ class UbicacionesMapaViewModel extends ChangeNotifier {
   */
 
   Future<void> iniciarPisoCamion(
-    MovimientoEntity movimiento,
+    ContainerMovementEntity movimiento,
   ) async {
     // ========================================
     // 1. BUSCAR UBICACIÓN ORIGEN
@@ -354,7 +357,7 @@ class UbicacionesMapaViewModel extends ChangeNotifier {
     // ========================================
     // 2. VALIDAR SERIE
     // ========================================
-    if (ubicacion.serie != movimiento.serieObjetivo) {
+    if (!validarSerie(movimiento, ubicacion)) {
       _emit(
         state.copyWith(
           error: 'El número de serie no coincide con el movimiento',
@@ -577,11 +580,11 @@ class UbicacionesMapaViewModel extends ChangeNotifier {
     ======================================
     */
 
-      final response = await registrarMovimientoUseCase(
-        movimiento,
-      );
+      // final response = await registrarMovimientoUseCase(
+      //   movimiento,
+      // );
 
-      if (!response.success) {
+      if (true) {
         _emit(
           state.copyWith(
             isRegistrandoMovimiento: false,
@@ -617,7 +620,7 @@ class UbicacionesMapaViewModel extends ChangeNotifier {
           mensaje: 'Salida realizada correctamente',
           paso: PasoMovimiento.completado,
           contenedorObjetivo: null,
-          ordenActiva: null,
+          clearOrdenActiva: true,
           origen: null,
           destino: null,
           tipoMovimiento: TipoMovimiento.ninguno,
@@ -775,7 +778,7 @@ FUNCIONES PISO - CAMION, CAMION - PISO Y REACOMODO MANUAL
   // ===============================
   // INICIAR PISO -> CAMIÓN
   // ===============================
-  void iniciarMovimientoPisoCamion(MovimientoEntity orden) {
+  void iniciarMovimientoPisoCamion(ContainerMovementEntity orden) {
     _emit(_state.copyWith(
       ordenActiva: orden,
       paso: PasoMovimiento.validarOrden,
@@ -1071,9 +1074,9 @@ FUNCIONES PISO - CAMION, CAMION - PISO Y REACOMODO MANUAL
       );
 
       debugPrint('ARRAY MOVIMIENTO :  ${movimiento.toString()}');
-      final response = await registrarMovimientoUseCase(
-        movimiento,
-      );
+      // final response = await registrarMovimientoUseCase(
+      //   movimiento,
+      // );
 
       /*
     ======================================
@@ -1134,7 +1137,7 @@ FUNCIONES PISO - CAMION, CAMION - PISO Y REACOMODO MANUAL
   UbicacionEntity? destinoIngreso;
 
   Future<void> iniciarCamionPiso(
-    MovimientoEntity movimiento,
+    ContainerMovementEntity movimiento,
   ) async {
     _emit(
       state.copyWith(
@@ -1271,7 +1274,7 @@ FUNCIONES PISO - CAMION, CAMION - PISO Y REACOMODO MANUAL
     */
 
       final movimiento = MovimientoRegistro(
-        crane_movement_id: int.tryParse(m.id.toString()),
+        crane_movement_id: int.tryParse(m.id ?? ''),
         movement_type: 'Camion-Piso',
         crane_operator_id: userId.toString(),
 
@@ -1312,9 +1315,9 @@ API
 =====================================
 */
 
-      final response = await registrarMovimientoUseCase(
-        movimiento,
-      );
+      // final response = await registrarMovimientoUseCase(
+      //   movimiento,
+      // );
 
 /*
 =====================================
@@ -1322,7 +1325,7 @@ ERROR API
 =====================================
 */
 
-      if (!response.success) {
+      if (true) {
         _emit(
           state.copyWith(
             isLoading: false,
@@ -1341,7 +1344,7 @@ ERROR API
       _emit(
         state.copyWith(
           isRegistrandoMovimiento: false,
-          ordenActiva: null,
+          clearOrdenActiva: true,
           destino: null,
           contenedorObjetivo: null,
           tipoMovimiento: TipoMovimiento.ninguno,
@@ -1540,144 +1543,67 @@ REACOMODO MANUAL
   // ======================================
 // CONFIRMAR REACOMODO MANUAL
 // ======================================
+
   Future<bool> confirmarReacomodoManual() async {
+    final origen = origenManual;
+    final destino = destinoManual;
+
+    if (origen == null || destino == null) {
+      _emit(state.copyWith(error: 'Selecciona origen y destino'));
+      return false;
+    }
+
+    if (origen.id == destino.id) {
+      _emit(state.copyWith(error: 'Origen y destino no pueden ser iguales'));
+      return false;
+    }
+
     try {
-      /*
-    =====================================
-    VALIDACIONES
-    =====================================
-    */
-
-      if (origenManual == null || destinoManual == null) {
-        return false;
-      }
-
-      /*
-    =====================================
-    LOADING
-    =====================================
-    */
-
       _emit(
         state.copyWith(
           isRegistrandoMovimiento: true,
-          error: null,
+          clearError: true,
         ),
       );
 
-      /*
-    =====================================
-    CREAR MOVIMIENTO
-    =====================================
-    */
-      final prefs = await SharedPreferences.getInstance();
-
-      final userId = prefs.getInt('id') ?? 0;
-      final siteId = prefs.getString('site_id') ?? '';
-
-      final movimiento = MovimientoRegistro(
-        crane_movement_id: null,
-        movement_type: 'Reacomodo',
-        crane_operator_id: userId.toString(),
-
-        /*
-      =====================================
-      ORIGEN
-      =====================================
-      */
-
-        container_location_id: int.parse(
-          origenManual!.id.toString(),
-        ),
-
-        /*
-      =====================================
-      DESTINO
-      =====================================
-      */
-
-        new_container_location_id: destinoManual!.id.toString(),
-
-        /*
-      =====================================
-      CONTENEDOR
-      =====================================
-      */
-
-        container_number: origenManual!.serie ?? '',
-        status: null,
-        token: prefs.getString('token') ?? '',
-        weight: '',
-        document_name: '',
-        document: '',
-        site_id: siteId ?? '',
+      final movimiento = RegisterContainerMovement(
+        comentarios: 'Reacomodo de contenedor',
+        estadoContenedor: origen.estado,
+        evidenciaBase64: null,
+        movementId: null,
+        nombreEvidencia: null,
+        serieContenedor: origen.serie ?? '',
+        peso: 0.0,
+        tipoMovimiento: 'Reacomodo',
+        ubicacionDestinoId: destino.id,
+        ubicacionOrigenId: origen.id,
       );
 
-      /*
-    =====================================
-    API
-    =====================================
-    */
+      await registrarMovimientoUseCase(movimiento);
 
-      final response = await registrarMovimientoUseCase(
-        movimiento,
-      );
-
-      if (!response.success) {
-        _emit(
-          state.copyWith(
-            isRegistrandoMovimiento: false,
-            error:
-                'Ha ocurrido un error inesperado, no se puedo registrar el reacomodo.',
-          ),
-        );
-
-        return false;
-      }
-      /*
-    =====================================
-    ACTUALIZAR MAPA LOCAL
-    =====================================
-    */
-
-      destinoManual!.estado = 'Used';
-
-      destinoManual!.serie = origenManual!.serie;
-
-      origenManual!.estado = 'Free';
-
-      origenManual!.serie = null;
-
-      /*
-    =====================================
-    LIMPIAR FLUJO
-    =====================================
-    */
+      // Recargar mapa solo después de registrar correctamente.
+      await cargarMapa();
 
       origenManual = null;
-
       destinoManual = null;
-
-      /*
-    =====================================
-    COMPLETADO
-    =====================================
-    */
+      origenReacomodo = null;
+      destinoReacomodo = null;
 
       _emit(
         state.copyWith(
           isRegistrandoMovimiento: false,
-          paso: PasoMovimiento.seleccionarOrigenManual,
-          mensaje: 'El reacomodo se ha realizado correctamente',
-          tipoMovimiento: null,
+          paso: PasoMovimiento.completado,
+          mensaje: 'Reacomodo registrado correctamente',
+          clearError: true,
         ),
       );
+
       return true;
     } catch (e) {
       _emit(
         state.copyWith(
           isRegistrandoMovimiento: false,
-          error: e.toString(),
+          error: 'Error al registrar reacomodo: $e',
         ),
       );
 

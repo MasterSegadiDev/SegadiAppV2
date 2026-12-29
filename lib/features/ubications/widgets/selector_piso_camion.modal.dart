@@ -3,12 +3,14 @@ import 'package:segadi/features/ubications/domain/entities/ubicacion_entity.dart
 import 'package:segadi/features/ubications/enums/tipo_movimiento.dart';
 import 'package:segadi/features/ubications/presentation/viewmodels/mapa_movimiento_state.dart';
 import 'package:segadi/features/ubications/presentation/viewmodels/ubicaciones_mapa_viewmodel.dart';
+import 'package:segadi/features/ubications/presentation/viewmodels/piso_camion_viewmodel.dart';
 
 class SelectorNivelesModal extends StatelessWidget {
   final String area;
   final int espacio;
   final List<UbicacionEntity> niveles;
   final UbicacionesMapaViewModel vm;
+  final PisoCamionViewModel pisoCamionVm;
 
   const SelectorNivelesModal({
     super.key,
@@ -16,6 +18,7 @@ class SelectorNivelesModal extends StatelessWidget {
     required this.espacio,
     required this.niveles,
     required this.vm,
+    required this.pisoCamionVm,
   });
 
   @override
@@ -644,19 +647,46 @@ class SelectorNivelesModal extends StatelessWidget {
                 const SizedBox(width: 12),
                 Expanded(
                   child: ElevatedButton(
+                    // onPressed: () async {
+                    //   Navigator.pop(dialogContext);
+                    //   final exito = await vm.registrarMovimientoPisoCamion(
+                    //     ubicacion,
+                    //   );
+                    //   debugPrint(
+                    //     'RESULTADO PISO CAMION: $exito',
+                    //   );
+                    //   if (context.mounted) {
+                    //     Navigator.pop(
+                    //       context,
+                    //       exito,
+                    //     );
+                    //   }
+                    // },
                     onPressed: () async {
-                      Navigator.pop(dialogContext);
-                      final exito = await vm.registrarMovimientoPisoCamion(
-                        ubicacion,
-                      );
-                      debugPrint(
-                        'RESULTADO PISO CAMION: $exito',
-                      );
-                      if (context.mounted) {
-                        Navigator.pop(
-                          context,
-                          exito,
+                      final orden = vm.state.ordenActiva;
+
+                      if (orden == null) {
+                        Navigator.pop(dialogContext);
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(
+                            content:
+                                Text('No hay una orden de movimiento activa'),
+                          ),
                         );
+                        return;
+                      }
+
+                      Navigator.pop(dialogContext);
+
+                      final movementId = orden.id.toString().trim();
+
+                      final exito = await pisoCamionVm.registrarSalida(
+                        origen: ubicacion,
+                        movementId: movementId,
+                      );
+
+                      if (context.mounted) {
+                        Navigator.pop(context, exito);
                       }
                     },
                     style: ElevatedButton.styleFrom(

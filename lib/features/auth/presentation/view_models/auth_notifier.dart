@@ -55,6 +55,8 @@ class AuthNotifier extends StateNotifier<AuthState> {
           email: session.user.email,
           roles: session.user.roles,
           permissions: session.user.permissions,
+          siteId: session.user.siteId,
+          userCode: session.user.userCode,
         ).toJson(),
       );
 

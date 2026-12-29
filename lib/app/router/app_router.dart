@@ -18,6 +18,8 @@ import 'package:segadi/features/services/presentation/detail/pages/service_detai
 import 'package:segadi/features/services/presentation/list/pages/services_page.dart';
 import 'package:segadi/features/services_finished/presentation/list/pages/services_page.dart';
 import 'package:segadi/features/travel_expenses/presentation/pages/travel_expenses_page.dart';
+import 'package:segadi/features/ubications/presentation/pages/container_movements_page.dart';
+import 'package:segadi/features/ubications/presentation/routes/gestion_inventario_route.dart';
 
 import '../../features/auth/presentation/screens/login_screen.dart';
 import '../../features/home/presentation/layout/main_layout.dart';
@@ -170,6 +172,18 @@ final routerProvider = Provider<GoRouter>(
           path: AppRoutes.servicesFinished,
           builder: (context, state) => const MainLayout(
             child: ServicesPageFinished(),
+          ),
+        ),
+        GoRoute(
+          path: AppRoutes.containerMovementList,
+          builder: (context, state) => MainLayout(
+            child: ContainerMovementsPage(),
+          ),
+        ),
+        GoRoute(
+          path: AppRoutes.movementContainer,
+          builder: (context, state) => MainLayout(
+            child: GestionInventarioRoute().build(),
           ),
         ),
       ],

@@ -5,6 +5,8 @@ class UserEntity {
   final String email;
   final List<String> roles;
   final List<String> permissions;
+  final String siteId;
+  final String userCode;
 
   const UserEntity({
     required this.id,
@@ -13,6 +15,8 @@ class UserEntity {
     required this.email,
     required this.roles,
     required this.permissions,
+    required this.siteId,
+    required this.userCode,
   });
 
   Map<String, dynamic> toJson() {
@@ -23,6 +27,8 @@ class UserEntity {
       'email': email,
       'roles': roles,
       'permissions': permissions,
+      'sitedId': siteId,
+      'userCode': userCode,
     };
   }
 }

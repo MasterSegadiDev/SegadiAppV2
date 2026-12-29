@@ -64,6 +64,8 @@ class TokenRefreshService {
           email: session.user.email,
           roles: session.user.roles,
           permissions: session.user.permissions,
+          siteId: session.user.siteId,
+          userCode: session.user.userCode,
         ).toJson(),
       );
 

@@ -75,36 +75,6 @@ class AppDrawer extends ConsumerWidget {
                       },
                     ),
 
-                    // =================================
-                    // PERFIL
-                    // =================================
-
-                    // DrawerMenuItem(
-                    //   title: 'Perfil',
-                    //   icon: Icons.person_outline,
-                    //   route: '/profile',
-                    //   onTap: () {
-                    //     context.pop();
-                    //     context.go('/profile');
-                    //   },
-                    // ),
-
-                    // =================================
-                    // PRUEBAS
-                    // =================================
-
-                    // DrawerMenuItem(
-                    //   title: 'Pruebas servicios',
-                    //   icon: Icons.science_outlined,
-                    //   route: '/screenDevelop',
-                    //   onTap: () {
-                    //     context.pop();
-                    //     context.go(
-                    //       '/screenDevelop',
-                    //     );
-                    //   },
-                    // ),
-
                     const Padding(
                       padding: EdgeInsets.symmetric(
                         horizontal: 4,
@@ -172,18 +142,6 @@ class AppDrawer extends ConsumerWidget {
                     // MANTENIMIENTO
                     // =================================
                     if (canViewServices)
-                      // DrawerMenuItem(
-                      //   title: 'Matenimiento',
-                      //   icon: Icons.miscellaneous_services,
-                      //   route: AppRoutes.maintenance,
-                      //   onTap: () {
-                      //     context.pop();
-                      //     context.go(
-                      //       AppRoutes.maintenance,
-                      //     );
-                      //   },
-                      // ),
-
                       DrawerGroup(
                         title: 'Mantenimiento',
                         icon: Icons.assignment_add,
@@ -223,89 +181,26 @@ class AppDrawer extends ConsumerWidget {
                       ),
 
                     // =================================
-                    // CONTENEDORES
+                    // Movimiento de contenedores
                     // =================================
 
                     if (permissionService.hasPermission(
-                      PermissionCodes.viewContainers,
+                      PermissionCodes.viewContainerMovement,
                     ))
                       DrawerGroup(
                         title: 'Contenedores',
-                        icon: Icons.inventory_2_outlined,
+                        icon: Icons.all_inbox,
                         children: [
                           DrawerMenuItem(
-                            title: 'Listado',
-                            icon: Icons.list_alt,
-                            route: '/containers',
+                            title: 'Movimiento contenedores grua',
+                            icon: Icons.precision_manufacturing,
+                            route: AppRoutes.containerMovementList,
                             onTap: () {
                               context.pop();
-
-                              context.go(
-                                '/containers',
-                              );
+                              context.go(AppRoutes.containerMovementList);
                             },
                           ),
                         ],
-                      ),
-
-                    // =================================
-                    // VIAJES
-                    // =================================
-
-                    if (permissionService.hasPermission(
-                      PermissionCodes.viewTrips,
-                    ))
-                      DrawerMenuItem(
-                        title: 'Viajes',
-                        icon: Icons.local_shipping_outlined,
-                        route: '/trips',
-                        onTap: () {
-                          context.pop();
-
-                          context.go(
-                            '/trips',
-                          );
-                        },
-                      ),
-
-                    // =================================
-                    // GASTOS
-                    // =================================
-
-                    if (permissionService.hasPermission(
-                      PermissionCodes.viewExpenses,
-                    ))
-                      DrawerMenuItem(
-                        title: 'Gastos',
-                        icon: Icons.payments_outlined,
-                        route: '/expenses',
-                        onTap: () {
-                          context.pop();
-
-                          context.go(
-                            '/expenses',
-                          );
-                        },
-                      ),
-
-                    // =================================
-                    // MANTENIMIENTO
-                    // =================================
-
-                    if (permissionService.hasPermission(
-                      PermissionCodes.viewMaintenance,
-                    ))
-                      DrawerMenuItem(
-                        title: 'Mantenimiento',
-                        icon: Icons.build_outlined,
-                        route: '/maintenance',
-                        onTap: () {
-                          context.pop();
-
-                          context.go(
-                            '/maintenance',
-                          );
-                        },
                       ),
                   ],
                 ),

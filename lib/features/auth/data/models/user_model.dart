@@ -8,6 +8,8 @@ class UserModel extends UserEntity {
     required super.email,
     required super.roles,
     required super.permissions,
+    required super.siteId,
+    required super.userCode,
   });
 
   factory UserModel.fromJson(
@@ -24,6 +26,8 @@ class UserModel extends UserEntity {
       permissions: List<String>.from(
         json['permissions'] ?? [],
       ),
+      siteId: json['siteId'] ?? '',
+      userCode: json['usercode'] ?? '',
     );
   }
 
@@ -35,6 +39,8 @@ class UserModel extends UserEntity {
       'email': email,
       'roles': roles,
       'permissions': permissions,
+      'siteId': siteId,
+      'userCode': userCode,
     };
   }
 }

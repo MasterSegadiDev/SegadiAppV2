@@ -218,7 +218,7 @@ class DashboardScreenState extends ConsumerState<DashboardScreen> {
     // =================================================
 
     if (permissionService.hasPermission(
-      PermissionCodes.viewContainers,
+      PermissionCodes.viewContainerMovement,
     )) {
       items.add(
         const _DashboardItem(

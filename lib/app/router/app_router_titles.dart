@@ -9,6 +9,8 @@ class AppRouteTitles {
     '/maintenance': 'Mantenimiento de unidades',
     '/maintenance-reports': 'Mis Reportes de mantenimiento',
     '/services-finished': 'Servicios finalizados',
+    '/movement-container': 'Movimiento de Contenedores',
+    '/container-movement-list': 'Listado movimiento de contenedores',
   };
 
   static String forPath(String path) {

@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
+import 'package:segadi/app/di/injection_container.dart';
 import 'package:segadi/features/ubications/data/models/ubicaciones_mapa_model.dart';
-import 'package:segadi/features/ubications/domain/entities/movimiento_entity.dart';
+import 'package:segadi/features/ubications/domain/entities/container_movement_entity.dart';
 import 'package:segadi/features/ubications/domain/entities/ubicacion_entity.dart';
 import 'package:segadi/features/ubications/domain/entities/ubicaciones_mapa_entity.dart';
 import 'package:segadi/features/ubications/enums/tipo_movimiento.dart';
 import 'package:segadi/features/ubications/presentation/viewmodels/mapa_movimiento_state.dart';
+import 'package:segadi/features/ubications/presentation/viewmodels/piso_camion_viewmodel.dart';
 import 'package:segadi/features/ubications/presentation/viewmodels/ubicaciones_mapa_viewmodel.dart';
 import 'package:segadi/features/ubications/widgets/niveles_espacios_modal.dart';
 import 'package:segadi/features/ubications/widgets/selector_camion_piso.modal.dart';
@@ -13,11 +14,13 @@ import 'package:segadi/features/ubications/widgets/selector_piso_camion.modal.da
 import 'package:segadi/features/ubications/widgets/selector_reacomodo_manual_modal.dart';
 
 class GestionInventarioPage extends StatefulWidget {
-  final MovimientoEntity? movimiento;
+  final ContainerMovementEntity? movimiento;
+  final UbicacionesMapaViewModel viewModel;
 
   const GestionInventarioPage({
     super.key,
     this.movimiento,
+    required this.viewModel,
   });
 
   @override
@@ -25,63 +28,50 @@ class GestionInventarioPage extends StatefulWidget {
 }
 
 class _GestionInventarioPageState extends State<GestionInventarioPage> {
+  UbicacionesMapaViewModel get vm => widget.viewModel;
+
   @override
   void initState() {
     super.initState();
 
     Future.microtask(() async {
-      final vm = context.read<UbicacionesMapaViewModel>();
-
       await vm.cargarMapa();
 
-      if (widget.movimiento != null) {
-        await vm.iniciarMovimiento(widget.movimiento!);
+      if (!mounted) return;
+
+      final movimiento = widget.movimiento;
+
+      if (movimiento != null) {
+        await vm.iniciarMovimiento(movimiento);
       }
     });
   }
 
   @override
-  Widget build(BuildContext context) {
-    final vm = context.watch<UbicacionesMapaViewModel>();
+  void dispose() {
+    widget.viewModel.dispose();
+    super.dispose();
+  }
 
-    return Scaffold(
-      backgroundColor: Colors.white,
-      appBar: AppBar(
-        title: const Text(
-          'Mapa de Ubicaciones',
-          style: TextStyle(
-            color: Colors.white,
-          ),
-        ),
-        elevation: 0,
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.refresh),
-            onPressed: () {
-              vm.cargarMapa();
-            },
-          ),
-        ],
-        iconTheme: const IconThemeData(
-          color: Colors.white,
-        ),
-        backgroundColor: const Color(
-          0xFF2C522A,
-        ),
-      ),
-      body: vm.state.isLoading
-          ? const Center(
-              child: CircularProgressIndicator(),
-            )
-          : vm.state.mapa == null
-              ? Center(
-                  child: Text(
-                    vm.state.error ?? 'Error al cargar mapa',
-                  ),
+  @override
+  Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: vm,
+      builder: (context, child) {
+        return Scaffold(
+          body: vm.state.isLoading
+              ? const Center(
+                  child: CircularProgressIndicator(),
                 )
-              : _MapaHorizontalView(
-                  vm: vm,
-                ),
+              : vm.state.mapa == null
+                  ? Center(
+                      child: Text(
+                        vm.state.error ?? 'Error al cargar mapa',
+                      ),
+                    )
+                  : _MapaHorizontalView(vm: vm),
+        );
+      },
     );
   }
 }
@@ -195,15 +185,17 @@ class _MapaHorizontalView extends StatelessWidget {
     if (state.tipoMovimiento == TipoMovimiento.pisoCamion) {
       colorBarra = const Color(0xFF1565C0);
 
+      final orden = state.ordenActiva;
       final objetivo = state.contenedorObjetivo;
 
       titulo = 'PISO → CAMIÓN';
 
-      mensaje = 'Mover: ${state.ordenActiva?.serieObjetivo ?? ''}\n'
-          'Ubicación: '
-          'Area ${objetivo?.area ?? ''} '
-          'Espacio ${objetivo?.espacio ?? ''} '
-          'Nivel ${objetivo?.nivel ?? ''} ';
+      mensaje = 'Contenedor: ${orden?.serieObjetivo ?? 'Sin serie'}\n'
+          'Ubicación solicitada: '
+          'Área ${orden?.area ?? ''} '
+          'Espacio ${orden?.espacio ?? ''} '
+          'Nivel ${orden?.nivel ?? ''}\n'
+          '${objetivo != null ? 'Contenedor localizado en mapa' : 'No localizado en mapa'}';
     }
     /*
   =========================================
@@ -347,10 +339,10 @@ class _MapaHorizontalView extends StatelessWidget {
                           vertical: 10,
                         ),
                         decoration: BoxDecoration(
-                          color: Colors.white.withOpacity(0.12),
+                          color: Colors.white.withValues(alpha: 0.12),
                           borderRadius: BorderRadius.circular(12),
                           border: Border.all(
-                            color: Colors.white.withOpacity(0.15),
+                            color: Colors.white.withValues(alpha: 0.15),
                           ),
                         ),
                         child: Row(
@@ -909,45 +901,45 @@ class _MapaHorizontalView extends StatelessWidget {
    ========================================
    */
 
-    if (state.esCamionPiso) {
-      final resultado = await showModalBottomSheet<bool>(
-        context: context,
-        isScrollControlled: true,
-        backgroundColor: Colors.transparent,
-        builder: (_) => SelectorCamionPisoModal(
-          area: areaNom,
-          espacio: espNom,
-          niveles: niveles,
-          vm: vm,
-        ),
-      );
+    // if (state.esCamionPiso) {
+    //   final resultado = await showModalBottomSheet<bool>(
+    //     context: context,
+    //     isScrollControlled: true,
+    //     backgroundColor: Colors.transparent,
+    //     builder: (_) => SelectorCamionPisoModal(
+    //       area: areaNom,
+    //       espacio: espNom,
+    //       niveles: niveles,
+    //       vm: vm,
+    //     ),
+    //   );
 
-      if (!context.mounted) return;
+    //   if (!context.mounted) return;
 
-      await Future.delayed(const Duration(milliseconds: 250));
+    //   await Future.delayed(const Duration(milliseconds: 250));
 
-      if (resultado == true) {
-        _mostrarResultadoMovimiento(
-          context,
-          exito: true,
-          titulo: 'Movimiento registrado',
-          mensaje: 'El contenedor fue ingresado correctamente.',
-        );
-      } else if (resultado == false) {
-        _mostrarResultadoMovimiento(
-          context,
-          exito: false,
-          titulo: 'Error al registrar el movimiento',
-          mensaje: vm.state.error ?? 'Ocurrió un error inesperado.',
-        );
-      }
-    }
+    //   if (resultado == true) {
+    //     _mostrarResultadoMovimiento(
+    //       context,
+    //       exito: true,
+    //       titulo: 'Movimiento registrado',
+    //       mensaje: 'El contenedor fue ingresado correctamente.',
+    //     );
+    //   } else if (resultado == false) {
+    //     _mostrarResultadoMovimiento(
+    //       context,
+    //       exito: false,
+    //       titulo: 'Error al registrar el movimiento',
+    //       mensaje: vm.state.error ?? 'Ocurrió un error inesperado.',
+    //     );
+    //   }
+    // }
     /*
   =========================================
   REACOMODO
   =========================================
   */
-    else if (state.esPisoCamion) {
+    if (state.esPisoCamion) {
       final resultado = await showModalBottomSheet<bool>(
         context: context,
         isScrollControlled: true,
@@ -957,6 +949,7 @@ class _MapaHorizontalView extends StatelessWidget {
           espacio: espNom,
           niveles: niveles,
           vm: vm,
+          pisoCamionVm: getIt<PisoCamionViewModel>(),
         ),
       );
 

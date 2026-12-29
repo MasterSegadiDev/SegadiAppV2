@@ -16,18 +16,11 @@ class UbicacionesRepositoryImpl implements UbicacionesRepository {
       final session = UserSession();
       await session.loadFromPrefs();
 
-      print(
-          "🔍 Repository: Obteniendo mapa de ubicaciones para site_id: ${session.siteId}");
+      final InventarioMapaModel mapaModel =
+          await remoteDataSource.fetchMapaUbicaciones();
 
-      final InventarioMapaModel mapaModel = await remoteDataSource
-          .fetchMapaUbicaciones(session.siteId.toString());
-
-      print("✅ Repo: Mapa obtenido con ${mapaModel.areas.length} áreas");
       return [mapaModel];
-    } catch (e, stack) {
-      // ESTO ES LO QUE NECESITAMOS VER
-      print("❌ Error en Repository al mapear: $e");
-      print(stack);
+    } catch (e) {
       return [];
     }
   }

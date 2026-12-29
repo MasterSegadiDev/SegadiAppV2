@@ -24,11 +24,8 @@ class PermissionService {
 
   bool get canViewContainers => hasPermission(PermissionCodes.viewContainers);
 
-  bool get canViewTrips => hasPermission(PermissionCodes.viewTrips);
+  bool get viewMaintenance => hasPermission(PermissionCodes.viewMaintenance);
 
-  bool get canViewExpenses => hasPermission(PermissionCodes.viewExpenses);
-
-  bool get canViewDashboard => hasPermission(PermissionCodes.viewDashboard);
-
-  bool get canViewUsers => hasPermission(PermissionCodes.viewUsers);
+  bool get viewContainerMovement =>
+      hasPermission(PermissionCodes.viewContainerMovement);
 }
